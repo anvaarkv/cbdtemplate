@@ -14,4 +14,4 @@ WORKDIR /webapp
 EXPOSE 3000
 
 # Install dependencies (on container start if needed)
-CMD ["sh", "-c", "npm install --legacy-peer-deps && npm run dev"]
+CMD ["sh", "-c", "npm install && npm run dev"]
