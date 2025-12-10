@@ -1,0 +1,23 @@
+services:
+  cbd:
+    build:
+      dockerfile: Dockerfile
+    container_name: cbd_app
+    ports:
+      - "3005:3000"
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - .:/webapp
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 512M
+    networks:
+      - cbd_network
+networks:
+    cbd_network:
+        driver: bridge
